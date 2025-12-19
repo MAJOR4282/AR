@@ -1,0 +1,416 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Sphere - Sapphire International School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 15, 35, 0.8), rgba(26, 26, 46, 0.7), rgba(22, 33, 62, 0.6), rgba(15, 52, 96, 0.5));
+            z-index: -1;
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 15px 0;
+            z-index: 10;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+        }
+        nav a {
+            color: #00d4ff;
+            margin: 0 25px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        nav a:hover {
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: #00d4ff;
+            transition: all 0.3s ease;
+        }
+        nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        header {
+            padding: 150px 20px 80px;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 2s ease-in-out;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: -1;
+        }
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4em;
+            margin: 0;
+            text-shadow: 0 0 30px #00d4ff, 0 0 60px #00d4ff;
+            animation: glow 2s infinite alternate;
+            letter-spacing: 2px;
+        }
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            margin: 15px 0;
+            color: #00d4ff;
+            text-shadow: 0 0 20px #00d4ff;
+        }
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2em;
+            margin: 20px 0 10px 0;
+            color: #00d4ff;
+            text-shadow: 0 0 15px #00d4ff;
+        }
+        section {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 1.5s ease-out;
+            position: relative;
+        }
+        section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00d4ff, #0099cc, #00d4ff);
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        p {
+            font-size: 1.4em;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        button {
+            background: linear-gradient(45deg, #00d4ff, #0099cc, #00d4ff);
+            border: none;
+            color: white;
+            padding: 18px 35px;
+            font-size: 1.3em;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        button:hover::before {
+            left: 100%;
+        }
+        button:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.7);
+        }
+        .project {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 25px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        .project:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+            background: rgba(0, 212, 255, 0.15);
+        }
+        .project img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-right: 25px;
+            border: 3px solid #00d4ff;
+            transition: transform 0.3s ease;
+        }
+        .project:hover img {
+            transform: rotate(5deg);
+        }
+        .project h3 {
+            margin: 0 0 10px 0;
+            color: #00d4ff;
+            font-size: 1.8em;
+        }
+        .project p {
+            margin: 0;
+            font-size: 1.2em;
+        }
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: #e0e0e0;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 -4px 20px rgba(0, 212, 255, 0.3);
+        }
+        footer p {
+            margin: 0;
+            font-size: 1.1em;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 30px #00d4ff; }
+            to { text-shadow: 0 0 50px #00d4ff, 0 0 80px #00d4ff; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8em; }
+            h2 { font-size: 2em; }
+            h3 { font-size: 1.6em; }
+            section { margin: 30px 20px; padding: 30px; }
+            .project { flex-direction: column; text-align: center; }
+            .project img { margin-bottom: 15px; margin-right: 0; }
+            nav a { margin: 0 15px; font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#feedback">Feedback</a>
+    </nav>
+
+    <header id="home">
+        <h1>SAPPHIRE INTERNATIONAL SCHOOL</h1>
+        <h2>CROSSINGS REPUBLIK GHAZIABAD</h2>
+    </header>
+
+    <section>
+        <h2>Event: SCIENCE SPHERE</h2>
+        <p>Embark on a journey through the cosmos of knowledge at our hi-tech Science Sphere event! Explore cutting-edge experiments, interactive simulations, and futuristic workshops designed to ignite curiosity. From quantum physics to AI-driven discoveries, this event is your portal to the future.</p>
+        <p>Stay connected for updates on schedules, virtual reality demos, and exclusive tech talks.</p>
+        <button onclick="alert('Registration details coming soon!')">Register Now</button>
+    </section>
+
+    <section id="projects">
+        <h2>Various Science Projects</h2>
+        <div class="project">
+            <img src="https://via.placeholder.com/120?text=Robot" alt="Robot Project">
+            <div>
+                <h3>AI-Powered Robotics</h3>
+                <p>Build and program robots that learn from their environment. Explore machine learning in a hands-on workshop.</p>
+            </div>
+        </div>
+        <div class="project">
+            <img src="https://via.placeholder.com/120?text=DNA" alt="DNA Project">
+            <div>
+                <h3>Genetic Engineering Basics</h3>
+                <p>Dive into CRISPR technology with simulations and ethical discussions on modifying DNA.</p>
+            </div>
+        </div>
+        <div class="project">
+            <img src="https://via.placeholder.com/120?text=Space" alt="Space Project">
+            <div>
+                <h3>Virtual Space Exploration</h3>
+                <p>Use VR to simulate Mars missions and study astrophysics through interactive models.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalog">
+        <h2>Project Catalog</h2>
+        <h3>Apps</h3>
+        <div class="project">
+            <img src="https://via.placeholder.com/120?text=Medihelper" alt="Medihelper App">
+            <div>
+                <h3>Medibuddy</h3>
+                <p><strong>Learners Involved:</strong> Parakram Singh, Aayushmaan Singh</p>
+                <p>An app which shows if you take many medicines it will help you identify which will react and give side effects or if there will be no side effects, the medicine will cause no harm.</p>
+            </div>
+        </div>
+        <p>More projects coming soon — explore our comprehensive catalog of student innovations, scientific research projects, and interactive science modules. Stay tuned!</p>
+    </section>
+
+    <section id="feedback">
+        <h2>Feedback & Contact</h2>
+        <p>We value your insights! Share your feedback or ideas to help us make Science Sphere even better.</p>
+        <button onclick="alert('Feedback form coming soon!')">Send Feedback</button>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Sapphire International School. Powered by Innovation.</p>
+    </footer>
+
+    <script>
+        // Advanced Particle effect: Starfield with connections for a neural network vibe
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const particleCount = 200;
+        const maxDistance = 150;
+
+        function Particle(x, y) {
+            this.x = x;
+            this.y = y;
+            this.size = Math.random() * 3 + 1;
+            this.speedX = Math.random() * 2 - 1;
+            this.speedY = Math.random() * 2 - 1;
+            this.color = `rgba(${Math.floor(Math.random() * 100 + 155)}, ${Math.floor(Math.random() * 100 + 155)}, 255, ${Math.random() * 0.8 + 0.2})`;
+            this.trail = [];
+        }
+
+        Particle.prototype.update = function() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+            if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+            this.trail.push({x: this.x, y: this.y});
+            if (this.trail.length > 10) this.trail.shift();
+        };
+
+        Particle.prototype.draw = function() {
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+            // Draw trail
+            ctx.strokeStyle = this.color;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let i = 1; i < this.trail.length; i++) {
+                ctx.moveTo(this.trail[i-1].x, this.trail[i-1].y);
+                ctx.lineTo(this.trail[i].x, this.trail[i].y);
+            }
+            ctx.stroke();
+        };
+
+        function drawConnections() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < maxDistance) {
+                        ctx.strokeStyle = `rgba(0, 212, 255, ${(maxDistance - distance) / maxDistance * 0.3})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height));
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawConnections();
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            initParticles();
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
